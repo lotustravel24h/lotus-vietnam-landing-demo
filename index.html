@@ -225,7 +225,7 @@ const els=SCENES.map((s,i)=>{
    ${s.tag?`<div class="tagline">${M(s.tag)}</div>`:''}
    ${M('<p>'+s.p+'</p>')}
    ${s.tags?`<div class="tags">${s.tags.map(c=>M(c)).join('')}</div>`:''}
-   ${s.pillars?`<div class="pillars">${s.pillars.map((p,k)=>M('<div class="p"><i>0'+(k+1)+'</i><b>'+p[0]+'</b>'+p[1]+'</div>')).join('')}</div>`:''}
+   ${s.pillars?`<div class="pillars">${s.pillars.map((p,k)=>M('<div class="p"><i>0'+(k+1)+'</i><b>'+p[0]+'</b><span class="t">'+p[1]+'</span></div>')).join('')}</div>`:''}
    ${s.actions?`<div class="actions">${M('<a class="btn solid" href="#contact">Plan my trip</a>')}${M('<a class="btn ghost" href="https://wa.me/84976072940" target="_blank" rel="noopener">WhatsApp us</a>')}</div>`:''}
   </div>`;
   stage.insertBefore(d,document.getElementById('dust'));
