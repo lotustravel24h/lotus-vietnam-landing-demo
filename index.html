@@ -27,23 +27,31 @@ a{color:inherit;text-decoration:none}
 /* sân khấu cuộn 3D */
 #track{position:relative}
 #stage{position:fixed;inset:0;overflow:hidden;perspective:1100px;perspective-origin:50% 45%;background:#000;z-index:1}
-.scene{position:absolute;inset:0;will-change:transform,opacity;transform-style:preserve-3d;opacity:0}
+.scene{position:absolute;inset:0}
+.bg{position:absolute;inset:0;will-change:transform,opacity;background:#000}
 .scene video,.scene .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .scene .shade{position:absolute;inset:0;background:
-  radial-gradient(120% 90% at 20% 80%,rgba(5,25,10,.78),transparent 60%),
-  linear-gradient(180deg,rgba(0,0,0,.35),transparent 28%,transparent 55%,rgba(0,0,0,.55))}
-.copy{position:absolute;left:clamp(20px,6vw,96px);bottom:clamp(70px,13vh,150px);max-width:min(640px,88vw);transform-style:preserve-3d;will-change:transform,opacity}
-.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:14px}
-.eyebrow::before{content:"";width:42px;height:1.5px;background:var(--gold)}
-.copy h2,.copy h1{font-family:var(--serif);font-weight:500;line-height:.98;font-size:clamp(44px,7.4vw,112px);letter-spacing:-.01em;text-shadow:0 4px 40px rgba(0,0,0,.45)}
-.copy h2 em,.copy h1 em{font-style:italic;color:#f1dba6}
-.copy p{margin-top:20px;font-size:clamp(14px,1.25vw,18px);line-height:1.7;font-weight:300;max-width:520px;color:#f2f2ea;text-shadow:0 2px 16px rgba(0,0,0,.6)}
-.chips{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
-.chips span{font-size:12px;letter-spacing:.06em;padding:7px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;backdrop-filter:blur(6px);background:rgba(255,255,255,.08)}
-.copy .actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
-.pillars{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:640px}
-.pillars div{border-top:1.5px solid var(--gold);padding-top:12px;font-size:13px;line-height:1.55;font-weight:300}
-.pillars b{display:block;font-family:var(--serif);font-size:24px;font-weight:600;color:#f1dba6;margin-bottom:2px}
+  linear-gradient(0deg,rgba(2,14,6,.92) 0%,rgba(2,14,6,.78) 28%,rgba(2,14,6,.35) 52%,transparent 72%),
+  linear-gradient(180deg,rgba(0,0,0,.45),transparent 22%)}
+.copy{position:absolute;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);bottom:clamp(64px,11vh,130px);max-width:720px;will-change:transform}
+.m{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.m .i{display:block;will-change:transform}
+.eyebrow{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#E3BE6A;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:14px;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.eyebrow .ln{display:inline-block;width:46px;height:2px;background:#E3BE6A;transform-origin:left;transform:scaleX(var(--r,0))}
+.eyebrow .m{margin:0;padding:0}
+.copy h2,.copy h1{font-family:var(--serif);font-weight:600;line-height:1.02;font-size:clamp(46px,7.6vw,112px);letter-spacing:-.005em;text-shadow:0 3px 28px rgba(0,0,0,.7);display:flex;flex-wrap:wrap;column-gap:.26em}
+.copy h2 .w,.copy h1 .w{display:inline-block}
+.copy h2 em,.copy h1 em{font-style:italic;color:#f6e2ab}
+.copy p{margin-top:20px;font-size:clamp(16px,1.35vw,19px);line-height:1.7;font-weight:400;max-width:560px;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.85)}
+.chips{margin-top:20px;display:flex;flex-wrap:wrap;gap:9px}
+.chips .m{margin:0;padding:0}
+.chips span{display:block;font-size:13px;font-weight:500;letter-spacing:.05em;padding:8px 16px;border:1px solid rgba(227,190,106,.7);border-radius:999px;background:rgba(3,20,9,.6);color:#fff}
+.copy .actions{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.copy .actions .m{margin:0;padding:0}
+.pillars{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:680px}
+.pillars .m{margin:0;padding:0}
+.pillars div.p{border-top:2px solid var(--gold);padding-top:12px;font-size:14px;line-height:1.55;font-weight:400}
+.pillars b{display:block;font-family:var(--serif);font-size:26px;font-weight:600;color:#f6e2ab;margin-bottom:2px}
 
 /* số thứ tự cảnh + chấm điều hướng */
 .count{position:absolute;right:clamp(20px,5vw,72px);bottom:clamp(70px,13vh,150px);font-family:var(--serif);font-size:clamp(60px,9vw,140px);line-height:1;color:rgba(255,255,255,.18);pointer-events:none}
@@ -109,75 +117,82 @@ const SCENES=[
  {v:'hero',eye:'Welcome to Vietnam',h:'Vietnam, <em>crafted</em> around you',p:'From limestone peaks to island coasts, one country, many journeys. Scroll to travel, then let us plan yours.',actions:true,hero:true},
  {v:'bac-phong-nha',eye:'The North & Phong Nha',h:'Mountains, caves <em>and karst</em>',p:'Trek through green valleys, drift past waterfalls and step into some of the largest caves on Earth.',chips:['Fansipan','Phong Nha','Ninh Binh']},
  {v:'dao-ha-long',eye:'Ha Long Bay',h:'Where the sea <em>meets the stone</em>',p:'Sail among thousands of limestone islands, swim from quiet beaches and sleep on the water in a private cabin.',chips:['Overnight cruise','Kayaking','Private boat']},
- {v:'ha-noi',eye:'Hanoi',h:'A thousand years <em>in the old streets</em>',p:'Ride a cyclo through the Old Quarter, taste street food at dawn and meet the craftsmen who keep the city alive.',chips:['Old Quarter','Street food','Hoan Kiem']},
- {v:'hue',eye:'Hue, the royal capital',h:'Courts, ceremony <em>and quiet gardens</em>',p:'Walk the Imperial City, watch the royal costumes come to life and glide along the Perfume River.',chips:['UNESCO site','Imperial City','Royal tombs']},
+ {v:'ha-noi',eye:'Hanoi',h:'A thousand years <em>in the old streets</em>',p:'Ride a cyclo through the Old Quarter, taste street food at dawn and meet the craftspeople who keep the city alive.',chips:['Old Quarter','Street food','Hoan Kiem']},
+ {v:'hue',eye:'Hue, the royal capital',h:'Courts, ceremony <em>and quiet gardens</em>',p:'Walk the Imperial City, watch royal traditions come to life and glide along the Perfume River.',chips:['UNESCO site','Imperial City','Royal tombs']},
  {v:'mien-trung',eye:'Central Vietnam',h:'Hoi An <em>and My Son</em>',p:'Lantern-lit lanes in Hoi An and ancient Cham towers in the jungle: two UNESCO World Heritage Sites within one easy drive.',chips:['Hoi An','My Son','Da Nang']},
- {v:'mekong',eye:'Mekong Delta',h:'Golden light <em>over the rice fields</em>',p:'Float through markets and orchards, cycle between villages and watch the delta glow at sunrise.',chips:['Floating markets','Orchards','Homestays']},
+ {v:'mekong',eye:'Mekong Delta',h:'Golden light <em>over the delta</em>',p:'Float through markets and orchards, cycle between villages and watch the river glow at sunrise.',chips:['Floating markets','Orchards','Homestays']},
  {v:'bien-resort',eye:"Vietnam's coast",h:'More than 3,000 km <em>of shoreline</em>',p:'Turquoise bays, easy beaches and island resorts for the days when you simply want to slow down.',chips:['Phu Quoc','Nha Trang','Da Nang']},
  {v:'dem',eye:'After dark',h:'Cities that <em>never switch off</em>',p:'Festivals, fireworks and rooftop lights: Vietnam has a second life after sunset.',chips:['Festivals','Night markets','Rooftops']},
  {v:'hoa-sen',still:true,eye:'About Lotus Legend Travel',h:'Your local team <em>in Hanoi</em>',p:'We are a Hanoi-based tour operator building private, tailor-made journeys, with more than 15 years of experience. One planner, one clear price, support from arrival to farewell.',pillars:[['Private','No fixed group. Your pace, your guide, your car.'],['Tailor-made','Every day shaped around your dates and interests.'],['Licensed','International tour operator licence 01-2217/2023/CDLQGVN-GP LHQT.']],actions:true}
 ];
 const stage=document.getElementById('stage'),dots=document.getElementById('dots'),N=SCENES.length;
+const portrait=matchMedia('(orientation:portrait)').matches, sfx=portrait?'p':'w';
+const M=h=>`<span class="m"><span class="i">${h}</span></span>`;
 const els=SCENES.map((s,i)=>{
   const d=document.createElement('section');d.className='scene';
-  d.innerHTML=`<img class="poster" src="anh/${s.v}.jpg" alt="" ${i<2?'':'loading="lazy"'}>
-  ${s.still?"":`<video muted loop playsinline preload="${i<2?"auto":"none"}" data-src="video/${s.v}.mp4"></video>`}
-  <div class="shade"></div>
-  <div class="count">${String(i+1).padStart(2,'0')}</div>
-  <div class="copy"><div class="eyebrow">${s.eye}</div>
-   ${s.hero?`<h1>${s.h}</h1>`:`<h2>${s.h}</h2>`}<p>${s.p}</p>
-   ${s.chips?`<div class="chips">${s.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}
-   ${s.pillars?`<div class="pillars">${s.pillars.map(p=>`<div><b>${p[0]}</b>${p[1]}</div>`).join('')}</div>`:''}
-   ${s.actions?`<div class="actions"><a class="btn solid" href="#contact">Plan my trip</a><a class="btn ghost" href="https://wa.me/84976072940" target="_blank" rel="noopener">WhatsApp us</a></div>`:''}
+  // chữ tách thành từng mảnh để trượt lên lần lượt (không mờ dần)
+  const words=s.h.replace(/<em>(.*?)<\/em>/g,(m,t)=>t.split(' ').map(w=>'§'+w).join(' ')).split(' ').map(w=>w.startsWith('§')?`<span class="w"><em>${w.slice(1)}</em></span>`:`<span class="w">${w}</span>`);
+  const hw=words.map(w=>`<span class="m w"><span class="i">${w}</span></span>`).join('');
+  d.innerHTML=`<div class="bg"><img class="poster" src="anh/${s.v}-${sfx}.jpg" alt="" ${i<2?'':'loading="lazy"'}>
+  ${s.still?'':`<video muted loop playsinline preload="${i<2?'auto':'none'}" data-src="video/${s.v}-${sfx}.mp4"></video>`}
+  <div class="shade"></div></div>
+  <div class="copy"><div class="eyebrow"><span class="ln"></span>${M(s.eye)}</div>
+   ${s.hero?`<h1>${hw}</h1>`:`<h2>${hw}</h2>`}${M('<p>'+s.p+'</p>')}
+   ${s.chips?`<div class="chips">${s.chips.map(c=>M('<span>'+c+'</span>')).join('')}</div>`:''}
+   ${s.pillars?`<div class="pillars">${s.pillars.map(p=>M('<div class="p"><b>'+p[0]+'</b>'+p[1]+'</div>')).join('')}</div>`:''}
+   ${s.actions?`<div class="actions">${M('<a class="btn solid" href="#contact">Plan my trip</a>')}${M('<a class="btn ghost" href="https://wa.me/84976072940" target="_blank" rel="noopener">WhatsApp us</a>')}</div>`:''}
   </div>`;
   stage.appendChild(d);
   const dot=document.createElement('i');dot.onclick=()=>scrollToScene(i);dots.appendChild(dot);
-  return {root:d,video:d.querySelector('video')||d.querySelector('.poster'),copy:d.querySelector('.copy'),dot,loaded:false};
+  const items=[...d.querySelectorAll('.copy .i')];
+  return {root:d,bg:d.querySelector(".bg"),video:d.querySelector('video')||d.querySelector('.poster'),copy:d.querySelector('.copy'),items,ln:d.querySelector('.ln'),dot,loaded:false};
 });
 
 const mobile=matchMedia('(max-width:720px)').matches, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const SPAN=1.15;                       // mỗi cảnh chiếm 1.15 màn hình cuộn
+const SPAN=2.0;                        // mỗi cảnh chiếm 2 màn hình cuộn: đủ thời gian đọc
 const track=document.getElementById('track');
 function size(){track.style.height=(N*SPAN*innerHeight)+'px'}
 size();addEventListener('resize',size);
 function scrollToScene(i){scrollTo({top:i*SPAN*innerHeight+1,behavior:'smooth'})}
-
 function ensure(e,on){
   if(e.video.tagName!=='VIDEO')return;
-  if(on){
-    if(!e.loaded){e.video.src=e.video.dataset.src;e.loaded=true}
-    if(e.video.paused){e.video.play().catch(()=>{})}
-  }else if(e.loaded&&!e.video.paused){e.video.pause()}
+  if(on){if(!e.loaded){e.video.src=e.video.dataset.src;e.loaded=true} if(e.video.paused)e.video.play().catch(()=>{})}
+  else if(e.loaded&&!e.video.paused)e.video.pause();
 }
-let mx=0,my=0;
-if(!mobile)addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), ease=t=>t*t*(3-2*t);
-const trackTop=()=>track.getBoundingClientRect().top;
-
+let mx=0;
+if(!mobile)addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5});
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), ease=t=>t*t*(3-2*t), easeOut=t=>1-Math.pow(1-t,3), easeIn=t=>t*t*t;
+const t0=performance.now();
 function frame(){
-  const y=clamp(-trackTop(),0,track.offsetHeight-innerHeight);
-  const u=y/(SPAN*innerHeight);          // vị trí tính theo cảnh
+  const y=clamp(-track.getBoundingClientRect().top,0,track.offsetHeight-innerHeight);
+  const u=y/(SPAN*innerHeight);
   document.getElementById('bar').style.width=(y/(track.offsetHeight-innerHeight)*100)+'%';
-  const stageGone=-trackTop()>track.offsetHeight-innerHeight*0.6;   // đã tới phần liên hệ
-  stage.style.visibility=-trackTop()>track.offsetHeight-innerHeight+1?'hidden':'visible';
+  stage.style.visibility=-track.getBoundingClientRect().top>track.offsetHeight-innerHeight+1?'hidden':'visible';
+  const intro=clamp((performance.now()-t0-250)/1500,0,1);   // hiệu ứng vào lúc mở trang
   let cur=0;
   els.forEach((e,i)=>{
-    const d=u-i;                          // <0 sắp vào, 0 đang xem, >0 đang đi qua
-    let op=0,sc=1,z=0,cz=0,co=1;
+    const d=u-i;
+    let op=0,sc=1;
     if(d>-1&&d<1){
-      if(d<0){const t=ease(1+d);op=t;sc=reduce?1:.86+.14*t;cz=-260*(1-t);co=clamp((t-.55)/.45,0,1)}      // tiến vào từ xa
-      else{const t=ease(d);op=1-clamp((t-.35)/.65,0,1);sc=reduce?1:1+.5*t;cz=380*t;co=1-clamp(t*1.6,0,1)} // lao qua máy quay
+      if(d<0){const t=ease(1+d);op=t;sc=reduce?1:.9+.1*t}                 // cảnh mới tiến vào
+      else{const t=ease(d);op=1-clamp((t-.5)/.5,0,1);sc=reduce?1:1+.28*t}  // cảnh cũ đi qua
     }
-    if(i===0&&d<0){op=1;sc=1;cz=0;co=1}
-    e.root.style.opacity=op;
-    e.root.style.zIndex=d<0?1:2;
+    if(i===0&&d<0){op=1;sc=1}
+    e.bg.style.opacity=op;e.root.style.zIndex=d<0?1:2;
     e.root.style.visibility=op>0.01?'visible':'hidden';
-    e.root.style.transform=`scale(${sc.toFixed(4)})`;
-    const rx=mobile||reduce?0:(-my*5),ry=mobile||reduce?0:(mx*7);
-    e.copy.style.transform=`translate3d(${(mx*-14).toFixed(1)}px,${(my*-10).toFixed(1)}px,${cz.toFixed(0)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-    e.copy.style.opacity=co;
-    // video nền: phóng nhẹ theo cuộn để có chiều sâu
-    e.video.style.transform=`scale(${(1.08-Math.max(0,Math.min(1,d+1))*.08).toFixed(4)})`;
+    e.bg.style.transform=`scale(${sc.toFixed(4)})`;
+    // chữ: trượt lên từng mảnh khi vào, đứng yên rõ nét, rồi bị gạt lên phía trên khi thoát
+    let r=reduce?1:clamp((d+0.2)/0.28,0,1);
+    if(i===0&&d<=0.01)r=Math.min(r,reduce?1:intro);
+    const K=e.items.length,S=0.09;
+    e.items.forEach((it,k)=>{
+      const lk=clamp((r*(1+K*S)-k*S),0,1);
+      it.style.transform=`translateY(${((1-easeOut(lk))*118).toFixed(1)}%)`;
+    });
+    e.ln.style.setProperty('--r',easeOut(r).toFixed(3));
+    const x=reduce?0:clamp((d-0.5)/0.28,0,1);
+    e.copy.style.transform=`translate3d(${(mx*-10).toFixed(1)}px,${(-easeIn(x)*innerHeight*1.05).toFixed(0)}px,0)`;
+    e.video.style.transform=`scale(${(1.06-clamp(d+1,0,1)*.06).toFixed(4)})`;
     ensure(e,Math.abs(d)<1.05);
     if(Math.abs(d)<.5)cur=i;
   });
