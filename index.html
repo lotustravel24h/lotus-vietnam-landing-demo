@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vietnam, crafted around you | Lotus Legend Travel</title>
+<meta name="description" content="From Ha Long Bay to the Mekong Delta: private, tailor-made journeys across Vietnam by Lotus Legend Travel, a Hanoi-based tour operator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#093015;--gold:#C9A24E;--cream:#FDF7ED;--ink:#333;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Poppins',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:var(--sans);background:var(--green);color:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* thanh trên */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,48px);background:linear-gradient(#0a1f0fcc,transparent)}
+.brand{font-family:var(--serif);font-size:clamp(20px,2.2vw,28px);font-weight:600;letter-spacing:.04em}
+.brand b{color:var(--gold);font-weight:600}
+.btn{display:inline-block;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:13px 26px;border-radius:999px;border:1.5px solid var(--gold);transition:.25s}
+.btn.solid{background:var(--gold);color:var(--green)}
+.btn.solid:hover{background:#fff;border-color:#fff}
+.btn.ghost:hover{background:var(--gold);color:var(--green)}
+.top .btn{padding:10px 20px;font-size:12px}
+
+/* sân khấu cuộn 3D */
+#track{position:relative}
+#stage{position:fixed;inset:0;overflow:hidden;perspective:1100px;perspective-origin:50% 45%;background:#000;z-index:1}
+.scene{position:absolute;inset:0;will-change:transform,opacity;transform-style:preserve-3d;opacity:0}
+.scene video,.scene .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene .shade{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 20% 80%,rgba(5,25,10,.78),transparent 60%),
+  linear-gradient(180deg,rgba(0,0,0,.35),transparent 28%,transparent 55%,rgba(0,0,0,.55))}
+.copy{position:absolute;left:clamp(20px,6vw,96px);bottom:clamp(70px,13vh,150px);max-width:min(640px,88vw);transform-style:preserve-3d;will-change:transform,opacity}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:42px;height:1.5px;background:var(--gold)}
+.copy h2,.copy h1{font-family:var(--serif);font-weight:500;line-height:.98;font-size:clamp(44px,7.4vw,112px);letter-spacing:-.01em;text-shadow:0 4px 40px rgba(0,0,0,.45)}
+.copy h2 em,.copy h1 em{font-style:italic;color:#f1dba6}
+.copy p{margin-top:20px;font-size:clamp(14px,1.25vw,18px);line-height:1.7;font-weight:300;max-width:520px;color:#f2f2ea;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.chips{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:12px;letter-spacing:.06em;padding:7px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;backdrop-filter:blur(6px);background:rgba(255,255,255,.08)}
+.copy .actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.pillars{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:640px}
+.pillars div{border-top:1.5px solid var(--gold);padding-top:12px;font-size:13px;line-height:1.55;font-weight:300}
+.pillars b{display:block;font-family:var(--serif);font-size:24px;font-weight:600;color:#f1dba6;margin-bottom:2px}
+
+/* số thứ tự cảnh + chấm điều hướng */
+.count{position:absolute;right:clamp(20px,5vw,72px);bottom:clamp(70px,13vh,150px);font-family:var(--serif);font-size:clamp(60px,9vw,140px);line-height:1;color:rgba(255,255,255,.18);pointer-events:none}
+#dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:12px}
+#dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);transition:.3s;cursor:pointer}
+#dots i.on{background:var(--gold);transform:scale(1.5)}
+#hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.85;transition:opacity .4s;text-align:center}
+#hint::after{content:"";display:block;margin:10px auto 0;width:1.5px;height:30px;background:linear-gradient(var(--gold),transparent);animation:drop 1.6s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--gold);z-index:40}
+
+/* phần kêu gọi hành động cuối */
+#contact{position:relative;z-index:5;background:var(--cream);color:var(--ink);padding:clamp(70px,12vw,150px) clamp(20px,6vw,96px) 40px}
+#contact .eyebrow{color:#9a7a2c}#contact .eyebrow::before{background:#9a7a2c}
+#contact h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6vw,88px);line-height:1;color:var(--green);max-width:900px}
+#contact h2 em{color:#9a7a2c}
+#contact .lead{margin-top:22px;max-width:620px;font-size:17px;line-height:1.75;font-weight:300}
+.cta-row{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.btn.wa{background:#25D366;border-color:#25D366;color:#083d1b}
+.btn.mail{background:var(--green);border-color:var(--green);color:#fff}
+.btn.line{border-color:var(--green);color:var(--green)}
+.b2b{margin-top:34px;padding:20px 24px;border-left:3px solid var(--gold);background:#fff;max-width:720px;font-size:15px;line-height:1.7}
+footer{margin-top:80px;padding-top:26px;border-top:1px solid #e3d9c4;font-size:13px;line-height:1.8;color:#5c5c5c}
+footer b{color:var(--green)}
+
+@media (max-width:720px){.pillars{grid-template-columns:1fr;gap:10px}.count{display:none}#dots{right:8px}}
+@media (prefers-reduced-motion:reduce){.scene{transition:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="top">
+  <a class="brand" href="#">Lotus <b>Legend</b> Travel</a>
+  <a class="btn solid" href="#contact">Plan my trip</a>
+</header>
+<nav id="dots" aria-label="Scenes"></nav>
+<div id="hint">Scroll to travel</div>
+
+<main id="track">
+  <div id="stage"></div>
+</main>
+
+<section id="contact">
+  <div class="eyebrow">Start planning</div>
+  <h2>Tell us when you want to go. <em>We will shape the rest.</em></h2>
+  <p class="lead">Share your dates, your group and what you love. A Lotus Legend Travel planner will reply with a private itinerary and a clear price, so you can see Vietnam your way.</p>
+  <div class="cta-row">
+    <a class="btn wa" href="https://wa.me/84976072940?text=Hello%20Lotus%20Legend%20Travel%2C%20I%27d%20like%20to%20plan%20a%20trip%20to%20Vietnam." target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <a class="btn mail" href="mailto:info@lotustravel24h.com?subject=Plan%20my%20Vietnam%20trip">Email our planners</a>
+    <a class="btn line" href="https://lotuslegendtravel.com/">Browse tours</a>
+  </div>
+  <div class="b2b"><b>Travel agents &amp; MICE planners:</b> we organise private tours, FIT and group travel, and MICE programmes across Vietnam. Message us on WhatsApp or email for a tailored proposal.</div>
+  <footer>
+    <b>Lotus Legend Travel</b> (Công ty cổ phần Lotus Legend Travel) · International tour operator licence 01-2217/2023/CDLQGVN-GP LHQT<br>
+    Hotline / WhatsApp +84 976 072 940 · info@lotustravel24h.com · lotuslegendtravel.com<br>
+    57B Hang Bo Street, Hoan Kiem, Hanoi · Floor 6, 131 Tran Phu, Ha Dong, Hanoi
+  </footer>
+</section>
+
+<script>
+/* Nội dung từng cảnh: lời giới thiệu khớp với cảnh quay của video Cục Du lịch ("Vietnam in 5 Minutes") */
+const SCENES=[
+ {v:'hero',eye:'Welcome to Vietnam',h:'Vietnam, <em>crafted</em> around you',p:'From limestone peaks to island coasts, one country, many journeys. Scroll to travel, then let us plan yours.',actions:true,hero:true},
+ {v:'bac-phong-nha',eye:'The North & Phong Nha',h:'Mountains, caves <em>and karst</em>',p:'Trek through green valleys, drift past waterfalls and step into some of the largest caves on Earth.',chips:['Fansipan','Phong Nha','Ninh Binh']},
+ {v:'dao-ha-long',eye:'Ha Long Bay',h:'Where the sea <em>meets the stone</em>',p:'Sail among thousands of limestone islands, swim from quiet beaches and sleep on the water in a private cabin.',chips:['Overnight cruise','Kayaking','Private boat']},
+ {v:'ha-noi',eye:'Hanoi',h:'A thousand years <em>in the old streets</em>',p:'Ride a cyclo through the Old Quarter, taste street food at dawn and meet the craftsmen who keep the city alive.',chips:['Old Quarter','Street food','Hoan Kiem']},
+ {v:'hue',eye:'Hue, the royal capital',h:'Courts, ceremony <em>and quiet gardens</em>',p:'Walk the Imperial City, watch the royal costumes come to life and glide along the Perfume River.',chips:['UNESCO site','Imperial City','Royal tombs']},
+ {v:'mien-trung',eye:'Central Vietnam',h:'Hoi An <em>and My Son</em>',p:'Lantern-lit lanes in Hoi An and ancient Cham towers in the jungle: two UNESCO World Heritage Sites within one easy drive.',chips:['Hoi An','My Son','Da Nang']},
+ {v:'mekong',eye:'Mekong Delta',h:'Golden light <em>over the rice fields</em>',p:'Float through markets and orchards, cycle between villages and watch the delta glow at sunrise.',chips:['Floating markets','Orchards','Homestays']},
+ {v:'bien-resort',eye:"Vietnam's coast",h:'More than 3,000 km <em>of shoreline</em>',p:'Turquoise bays, easy beaches and island resorts for the days when you simply want to slow down.',chips:['Phu Quoc','Nha Trang','Da Nang']},
+ {v:'dem',eye:'After dark',h:'Cities that <em>never switch off</em>',p:'Festivals, fireworks and rooftop lights: Vietnam has a second life after sunset.',chips:['Festivals','Night markets','Rooftops']},
+ {v:'hoa-sen',still:true,eye:'About Lotus Legend Travel',h:'Your local team <em>in Hanoi</em>',p:'We are a Hanoi-based tour operator building private, tailor-made journeys, with more than 15 years of experience. One planner, one clear price, support from arrival to farewell.',pillars:[['Private','No fixed group. Your pace, your guide, your car.'],['Tailor-made','Every day shaped around your dates and interests.'],['Licensed','International tour operator licence 01-2217/2023/CDLQGVN-GP LHQT.']],actions:true}
+];
+const stage=document.getElementById('stage'),dots=document.getElementById('dots'),N=SCENES.length;
+const els=SCENES.map((s,i)=>{
+  const d=document.createElement('section');d.className='scene';
+  d.innerHTML=`<img class="poster" src="anh/${s.v}.jpg" alt="" ${i<2?'':'loading="lazy"'}>
+  ${s.still?"":`<video muted loop playsinline preload="${i<2?"auto":"none"}" data-src="video/${s.v}.mp4"></video>`}
+  <div class="shade"></div>
+  <div class="count">${String(i+1).padStart(2,'0')}</div>
+  <div class="copy"><div class="eyebrow">${s.eye}</div>
+   ${s.hero?`<h1>${s.h}</h1>`:`<h2>${s.h}</h2>`}<p>${s.p}</p>
+   ${s.chips?`<div class="chips">${s.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}
+   ${s.pillars?`<div class="pillars">${s.pillars.map(p=>`<div><b>${p[0]}</b>${p[1]}</div>`).join('')}</div>`:''}
+   ${s.actions?`<div class="actions"><a class="btn solid" href="#contact">Plan my trip</a><a class="btn ghost" href="https://wa.me/84976072940" target="_blank" rel="noopener">WhatsApp us</a></div>`:''}
+  </div>`;
+  stage.appendChild(d);
+  const dot=document.createElement('i');dot.onclick=()=>scrollToScene(i);dots.appendChild(dot);
+  return {root:d,video:d.querySelector('video')||d.querySelector('.poster'),copy:d.querySelector('.copy'),dot,loaded:false};
+});
+
+const mobile=matchMedia('(max-width:720px)').matches, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SPAN=1.15;                       // mỗi cảnh chiếm 1.15 màn hình cuộn
+const track=document.getElementById('track');
+function size(){track.style.height=(N*SPAN*innerHeight)+'px'}
+size();addEventListener('resize',size);
+function scrollToScene(i){scrollTo({top:i*SPAN*innerHeight+1,behavior:'smooth'})}
+
+function ensure(e,on){
+  if(e.video.tagName!=='VIDEO')return;
+  if(on){
+    if(!e.loaded){e.video.src=e.video.dataset.src;e.loaded=true}
+    if(e.video.paused){e.video.play().catch(()=>{})}
+  }else if(e.loaded&&!e.video.paused){e.video.pause()}
+}
+let mx=0,my=0;
+if(!mobile)addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), ease=t=>t*t*(3-2*t);
+const trackTop=()=>track.getBoundingClientRect().top;
+
+function frame(){
+  const y=clamp(-trackTop(),0,track.offsetHeight-innerHeight);
+  const u=y/(SPAN*innerHeight);          // vị trí tính theo cảnh
+  document.getElementById('bar').style.width=(y/(track.offsetHeight-innerHeight)*100)+'%';
+  const stageGone=-trackTop()>track.offsetHeight-innerHeight*0.6;   // đã tới phần liên hệ
+  stage.style.visibility=-trackTop()>track.offsetHeight-innerHeight+1?'hidden':'visible';
+  let cur=0;
+  els.forEach((e,i)=>{
+    const d=u-i;                          // <0 sắp vào, 0 đang xem, >0 đang đi qua
+    let op=0,sc=1,z=0,cz=0,co=1;
+    if(d>-1&&d<1){
+      if(d<0){const t=ease(1+d);op=t;sc=reduce?1:.86+.14*t;cz=-260*(1-t);co=clamp((t-.55)/.45,0,1)}      // tiến vào từ xa
+      else{const t=ease(d);op=1-clamp((t-.35)/.65,0,1);sc=reduce?1:1+.5*t;cz=380*t;co=1-clamp(t*1.6,0,1)} // lao qua máy quay
+    }
+    if(i===0&&d<0){op=1;sc=1;cz=0;co=1}
+    e.root.style.opacity=op;
+    e.root.style.zIndex=d<0?1:2;
+    e.root.style.visibility=op>0.01?'visible':'hidden';
+    e.root.style.transform=`scale(${sc.toFixed(4)})`;
+    const rx=mobile||reduce?0:(-my*5),ry=mobile||reduce?0:(mx*7);
+    e.copy.style.transform=`translate3d(${(mx*-14).toFixed(1)}px,${(my*-10).toFixed(1)}px,${cz.toFixed(0)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    e.copy.style.opacity=co;
+    // video nền: phóng nhẹ theo cuộn để có chiều sâu
+    e.video.style.transform=`scale(${(1.08-Math.max(0,Math.min(1,d+1))*.08).toFixed(4)})`;
+    ensure(e,Math.abs(d)<1.05);
+    if(Math.abs(d)<.5)cur=i;
+  });
+  els.forEach((e,i)=>e.dot.classList.toggle('on',i===cur));
+  document.getElementById('hint').style.opacity=y>40?0:.85;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
