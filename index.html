@@ -1,22 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vietnam, crafted around you | Lotus Legend Travel</title>
-<meta name="description" content="From Ha Long Bay to the Mekong Delta: private, tailor-made journeys across Vietnam by Lotus Legend Travel, a Hanoi-based tour operator.">
+<title>Vietnam holidays, crafted around you | Lotus Legend Travel</title>
+<meta name="description" content="Private, tailor-made holidays in Vietnam, from Ha Long Bay to the Mekong Delta. Plan with a Hanoi-based Lotus Legend Travel specialist on WhatsApp.">
 <link rel="icon" href="logo/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Bộ nhận diện: M01 #093015 · M02 #C9A24E · M03 #FDF7ED · M07 vàng ánh kim (chỉ cho đường kẻ, khung) · Poppins SemiBold tiêu đề, Poppins Regular nội dung, Cormorant Garamond Italic cho câu dẫn */
+/* Bộ nhận diện: M01 #093015 · M02 #C9A24E · M07 vàng ánh kim chỉ cho đường kẻ/khung · Poppins SemiBold tiêu đề, Poppins Regular nội dung, Cormorant Garamond Italic câu dẫn */
 :root{--green:#093015;--gold:#C9A24E;--cream:#FDF7ED;--foil:linear-gradient(90deg,#E4B85C,#C9A24E 50%,#A8812F);--sans:'Poppins',system-ui,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;
  --shadow-t:0 1px 2px rgba(0,0,0,.85),0 3px 10px rgba(0,0,0,.6),0 10px 40px rgba(0,0,0,.55)}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory}
 body{font-family:var(--sans);background:var(--green);color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 
-/* khung viền vàng mảnh + hạt phim (giữ suốt trang) */
+/* khung viền vàng mảnh + hạt phim */
 #frame{position:fixed;inset:14px;z-index:35;pointer-events:none;border:1px solid rgba(201,162,78,.38)}
 #frame::before,#frame::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--gold)}
 #frame::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
@@ -26,24 +27,38 @@ a{color:inherit;text-decoration:none}
  animation:grain 1.1s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
-/* thanh trên: logo thật (L03 ngang, chữ vàng trên nền tối) */
+/* con trỏ vàng (chỉ máy tính) */
+#cur,#ring{position:fixed;left:0;top:0;z-index:60;pointer-events:none;border-radius:50%;display:none}
+#cur{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--gold)}
+#ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(201,162,78,.8);transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+#ring.hov{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(201,162,78,.12);border-color:var(--gold)}
+@media (pointer:fine){#cur,#ring{display:block}body,a,.btn{cursor:none}}
+
+/* thanh trên: logo thật L03 ngang */
 .top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:clamp(26px,3.4vw,40px) clamp(28px,5vw,64px) 0}
 .top::before{content:"";position:absolute;inset:0 0 -40px 0;background:linear-gradient(rgba(2,12,5,.78),transparent);z-index:-1;pointer-events:none}
 .top .logo img{height:clamp(30px,3.2vw,42px);width:auto;display:block}
-.btn{display:inline-block;position:relative;overflow:hidden;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:15px 30px;border:1px solid var(--gold);transition:color .3s,background .3s,transform .3s;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:10px;position:relative;overflow:hidden;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:15px 30px;border:1px solid var(--gold);transition:color .3s,background .3s;will-change:transform}
+.btn svg{width:17px;height:17px;flex:none}
 .btn.solid{background:var(--gold);color:var(--green);font-weight:600}
 .btn.solid::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
 .btn.solid:hover::after{transform:translateX(120%)}
-.btn.ghost{color:#fff;background:rgba(0,0,0,.18);backdrop-filter:blur(3px)}
+.btn.ghost{color:#fff;background:rgba(0,0,0,.2);backdrop-filter:blur(3px)}
 .btn.ghost:hover{background:var(--gold);color:var(--green)}
-.btn.sm{padding:11px 22px;font-size:12px}
+.btn.sm{padding:11px 20px;font-size:12px}
 
-/* sân khấu cuộn */
+/* sân khấu: mỗi lần vuốt/cuộn = một cảnh */
 #track{position:relative}
+.snap{height:100vh;scroll-snap-align:start;scroll-snap-stop:always}
 #stage{position:fixed;inset:0;overflow:hidden;background:#000;z-index:1}
 .scene{position:absolute;inset:0}
-.bg{position:absolute;inset:0;will-change:transform,opacity;background:#000}
-.bg video,.bg .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bg{position:absolute;inset:-3%;will-change:transform,opacity;background:#000}
+.bg video,.bg .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 16s ease-in-out infinite alternate}
+.scene:nth-child(3n+2) .bg video,.scene:nth-child(3n+2) .bg .poster{animation-name:kb2}
+.scene:nth-child(3n) .bg video,.scene:nth-child(3n) .bg .poster{animation-name:kb3}
+@keyframes kb{from{transform:scale(1.04) translate(-1.2%,.6%)}to{transform:scale(1.16) translate(1.4%,-1%)}}
+@keyframes kb2{from{transform:scale(1.15) translate(1.3%,0)}to{transform:scale(1.04) translate(-1.3%,-.8%)}}
+@keyframes kb3{from{transform:scale(1.05) translate(0,1.2%)}to{transform:scale(1.15) translate(-.6%,-1.2%)}}
 .bg .shade{position:absolute;inset:0;background:
   linear-gradient(0deg,rgba(2,12,5,.94) 0%,rgba(2,12,5,.82) 26%,rgba(2,12,5,.42) 50%,transparent 72%),
   linear-gradient(90deg,rgba(2,12,5,.45),transparent 55%),
@@ -52,7 +67,7 @@ a{color:inherit;text-decoration:none}
 #dust{position:absolute;inset:0;z-index:5;pointer-events:none;width:100%;height:100%}
 .copy{position:absolute;left:clamp(32px,7vw,110px);right:clamp(32px,7vw,110px);bottom:clamp(76px,12vh,140px);max-width:760px;will-change:transform;z-index:4;text-shadow:var(--shadow-t)}
 .m{display:block;overflow:hidden;padding-bottom:.18em;margin-bottom:-.18em}
-.m .i{display:block;will-change:transform}
+.m .i{display:block;will-change:transform;transform:translateY(122%)}
 .eyebrow{font-size:12.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:16px}
 .eyebrow .ln{display:inline-block;width:54px;height:2px;background:var(--foil);transform-origin:left;transform:scaleX(var(--r,0))}
 .eyebrow .m{margin:0;padding:0}
@@ -61,15 +76,13 @@ a{color:inherit;text-decoration:none}
 .copy h2 em,.copy h1 em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--gold);font-size:1.18em;letter-spacing:0;line-height:.9}
 .tagline{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(20px,2vw,28px);color:#fff;margin-top:18px}
 .copy p{margin-top:20px;font-size:clamp(15px,1.3vw,18px);line-height:1.75;font-weight:400;max-width:560px;color:#fff}
-/* nhãn: không dùng khung ô, chỉ chữ in hoa có dấu ngăn vàng và đường kẻ mảnh */
 .tags{margin-top:26px;padding-top:16px;position:relative;display:flex;flex-wrap:wrap;gap:6px 0}
 .tags::before{content:"";position:absolute;left:0;top:0;width:min(420px,100%);height:1px;background:var(--foil)}
 .tags .m{margin:0;padding:0;display:inline-block}
 .tags .i{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
 .tags .m+.m .i::before{content:"";display:inline-block;width:5px;height:5px;background:var(--gold);transform:rotate(45deg);margin:0 16px 2px 16px}
 .copy .actions{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
-.copy .actions .m{margin:0;padding:0}
-/* ba trụ cột: số lớn kiểu Cormorant, đường kẻ vàng, không khung */
+.copy .actions .m{margin:-14px;padding:14px}
 .pillars{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);max-width:720px;position:relative;padding-top:20px}
 .pillars::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--foil)}
 .pillars .m{margin:0;padding:0 22px 0 0}
@@ -78,85 +91,109 @@ a{color:inherit;text-decoration:none}
 .pillars .p b{display:block;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin:2px 0 6px}
 .pillars .p i{display:block;font-family:var(--serif);font-style:italic;font-weight:600;font-size:34px;line-height:1;color:var(--gold)}
 
-#meta{position:fixed;right:clamp(30px,4vw,56px);top:50%;transform:translateY(-50%);z-index:36;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:11px;letter-spacing:.2em;font-weight:500}
+#meta{position:fixed;right:clamp(30px,4vw,56px);top:50%;transform:translateY(-50%);z-index:36;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:11px;letter-spacing:.2em;font-weight:500;transition:opacity .3s}
 #meta .num{color:var(--gold);font-weight:600}
 #dots{display:flex;flex-direction:column;gap:11px}
-#dots i{width:6px;height:6px;border:1px solid rgba(255,255,255,.7);transform:rotate(45deg);transition:.3s;cursor:pointer;background:transparent}
+#dots i{width:6px;height:6px;border:1px solid rgba(255,255,255,.7);transform:rotate(45deg);transition:.3s;cursor:pointer}
 #dots i.on{background:var(--gold);border-color:var(--gold);transform:rotate(45deg) scale(1.45)}
 #hint{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:36;font-size:11px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;transition:opacity .4s;text-align:center;text-shadow:var(--shadow-t)}
 #hint::after{content:"";display:block;margin:10px auto 0;width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drop 1.8s infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 #bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--foil);z-index:50}
 
-/* phần cuối: kêu gọi hành động, nền xanh Lotus, ảnh sen */
-#contact{position:relative;z-index:5;background:var(--green);overflow:hidden;padding:clamp(90px,13vw,170px) clamp(32px,7vw,110px) 56px}
-#contact .c-bg{position:absolute;inset:0;background:url(anh/hoa-sen-w.jpg) center/cover;opacity:.32;transform:scale(1.05)}
-#contact .c-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--green) 0%,rgba(9,48,21,.55) 35%,rgba(9,48,21,.9) 80%,var(--green))}
+/* phần cuối */
+#contact{position:relative;z-index:5;background:var(--green);overflow:hidden;padding:clamp(90px,11vw,150px) clamp(32px,7vw,110px) 56px;scroll-snap-align:start}
+#contact .c-bg{position:absolute;inset:0;background:url(anh/hoa-sen-w.jpg) center/cover;opacity:.28}
+#contact .c-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--green) 0%,rgba(9,48,21,.6) 30%,rgba(9,48,21,.92) 70%,var(--green))}
 .c-in{position:relative;max-width:1240px;margin:0 auto}
 .rv{transform:translateY(46px);transition:transform 1.1s cubic-bezier(.2,.75,.2,1)}
 .rv.in{transform:none}
-.c-top{text-align:center}
-.c-top img{width:clamp(130px,13vw,180px);height:auto;display:block;margin:0 auto}
-.c-top .tag{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(20px,2.2vw,28px);margin-top:18px;color:#fff}
-.c-grid{margin-top:clamp(56px,8vw,100px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,90px);align-items:start}
-.c-grid .kick{font-size:12.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:16px;margin-bottom:22px}
-.c-grid .kick::before{content:"";width:54px;height:2px;background:var(--foil)}
-.c-grid h2{font-weight:600;font-size:clamp(34px,4.6vw,66px);line-height:1.12;letter-spacing:-.015em;text-shadow:var(--shadow-t)}
-.c-grid h2 em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--gold);font-size:1.16em;line-height:.9}
-.c-grid .lead{margin-top:24px;max-width:540px;font-size:16.5px;line-height:1.8;color:#fff}
+.kick{font-size:12.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.kick::before{content:"";width:54px;height:2px;background:var(--foil)}
+h2.big{font-weight:600;font-size:clamp(32px,4.4vw,62px);line-height:1.12;letter-spacing:-.015em;text-shadow:var(--shadow-t)}
+h2.big em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--gold);font-size:1.16em;line-height:.9}
+
+/* khối đội ngũ */
+.team{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,5vw,80px);align-items:center;scroll-snap-align:start;scroll-margin-top:110px}
+.tilt{position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.75,.2,1);will-change:transform}
+.tilt .glare{position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(228,184,92,.22),transparent 60%);opacity:0;transition:opacity .4s}
+.tilt:hover .glare{opacity:1}
+.photo{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid rgba(201,162,78,.5);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kbt 18s ease-in-out infinite alternate}
+@keyframes kbt{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
+.photo::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,transparent 35%,rgba(255,225,160,.28) 50%,transparent 65%);background-size:250% 100%;animation:sweep 7s ease-in-out infinite}
+@keyframes sweep{0%,30%{background-position:130% 0}70%,100%{background-position:-30% 0}}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:18px 22px;font-size:13px;letter-spacing:.06em;background:linear-gradient(transparent,rgba(2,12,5,.85))}
+.photo .corner{position:absolute;width:40px;height:40px;z-index:4;border-color:var(--gold);border-style:solid}
+.photo .c1{left:10px;top:10px;border-width:2px 0 0 2px}.photo .c2{right:10px;bottom:10px;border-width:0 2px 2px 0}
+.team p.lead{margin-top:22px;font-size:16.5px;line-height:1.8}
+.stats{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(201,162,78,.5)}
+.stat{padding:18px 14px 0 0}
+.stat+.stat{padding-left:16px;border-left:1px solid rgba(201,162,78,.3)}
+.stat b{display:block;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(34px,3.4vw,46px);color:var(--gold);line-height:1}
+.stat span{display:block;margin-top:8px;font-size:12.5px;line-height:1.5;letter-spacing:.04em}
+
+.c-grid{margin-top:clamp(70px,9vw,120px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,90px);align-items:start;scroll-snap-align:start;scroll-margin-top:110px}
+.c-grid .lead{margin-top:24px;max-width:540px;font-size:16.5px;line-height:1.8}
 .c-btns{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
 .btn.wa{background:#25D366;border-color:#25D366;color:#06311a;font-weight:600}
 .btn.wa:hover{background:#fff;border-color:#fff}
 .card{position:relative;padding:clamp(28px,3vw,42px);background:rgba(4,22,10,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(201,162,78,.4)}
 .card::before{content:"";position:absolute;left:-1px;top:-1px;width:44px;height:44px;border-left:3px solid var(--gold);border-top:3px solid var(--gold)}
 .card::after{content:"";position:absolute;right:-1px;bottom:-1px;width:44px;height:44px;border-right:3px solid var(--gold);border-bottom:3px solid var(--gold)}
-.row{padding:20px 0;border-bottom:1px solid rgba(201,162,78,.28)}
-.row:first-child{padding-top:0}.row:last-child{border:0;padding-bottom:0}
+.row{padding:20px 0;border-bottom:1px solid rgba(201,162,78,.28);position:relative;z-index:4}
+.row:first-of-type{padding-top:0}.row:last-of-type{border:0;padding-bottom:0}
 .row small{display:block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
 .row a,.row span.v{font-size:clamp(17px,1.5vw,20px);font-weight:500;color:#fff;line-height:1.5}
 .row a:hover{color:var(--gold)}
-.row .v.sm{font-size:14.5px;font-weight:400;color:#fff;line-height:1.7}
+.row .v.sm{font-size:14.5px;font-weight:400;line-height:1.7}
 .b2b{margin-top:clamp(56px,7vw,90px);display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,3vw,48px);align-items:center;padding:30px 0;border-top:1px solid rgba(201,162,78,.5);border-bottom:1px solid rgba(201,162,78,.5)}
 .b2b .t{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(26px,2.6vw,36px);color:var(--gold);line-height:1.05}
-.b2b p{font-size:15px;line-height:1.75;color:#fff}
-footer{margin-top:54px;text-align:center;font-size:13px;line-height:1.9;color:rgba(255,255,255,.82)}
+.b2b p{font-size:15px;line-height:1.75}
+footer{margin-top:54px;text-align:center;font-size:13px;line-height:1.9;color:rgba(255,255,255,.82);scroll-snap-align:end}
+footer img{width:120px;height:auto;display:block;margin:0 auto 14px}
+footer .tag{font-family:var(--serif);font-style:italic;font-size:22px;color:#fff;margin-bottom:14px}
 footer b{color:#fff;font-weight:600}
-footer .lic{display:block;margin-top:6px;letter-spacing:.04em}
-footer .copy-r{margin-top:20px;font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.08em}
+footer .copy-r{margin-top:18px;font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.08em}
 
 @media (max-width:860px){
- .c-grid{grid-template-columns:1fr}
- .b2b{grid-template-columns:1fr;gap:12px;text-align:left}
+ .team,.c-grid{grid-template-columns:1fr}
+ .b2b{grid-template-columns:1fr;gap:12px}
  .pillars{grid-template-columns:1fr;gap:14px}
  .pillars .m,.pillars .m+.m{padding:0;border:0}
  .pillars .m+.m{padding-top:14px;border-top:1px solid rgba(201,162,78,.45)}
- .pillars .p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+ .pillars .p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:13px}
  .pillars .p .t{flex-basis:100%}
  .pillars .p i{display:inline-block}
  .pillars .p b{display:inline;margin:0}
- .pillars .p{font-size:13px}
 }
 @media (max-width:720px){
  #frame{inset:8px}
  #meta{display:none}
- .copy{left:26px;right:26px}
+ .copy{left:26px;right:26px;bottom:96px}
+ #hint{bottom:20px;font-size:10px}
+ #hint::after{height:22px;margin-top:6px}
  .top{padding:22px 22px 0}
- .btn{padding:14px 22px;font-size:12px}
+ .btn{padding:14px 20px;font-size:12px}
  .tags .m+.m .i::before{margin:0 10px 2px 10px}
  .tags .i{font-size:11px;letter-spacing:.14em}
+ .copy p{margin-top:14px}
+ .photo{aspect-ratio:4/3}
+ .stat span{font-size:11.5px}
 }
-@media (prefers-reduced-motion:reduce){#grain{animation:none}.rv{transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){#grain,.bg video,.bg .poster,.photo img,.photo::after{animation:none}.rv{transform:none;transition:none}}
 </style>
 </head>
 <body>
 <div id="bar"></div>
 <div id="frame"></div>
 <div id="grain"></div>
+<div id="cur"></div><div id="ring"></div>
 <header class="top">
   <a class="logo" href="#" aria-label="Lotus Legend Travel"><img src="logo/logo-ngang-vang.svg" alt="Lotus Legend Travel"></a>
-  <a class="btn solid sm" href="#contact">Plan my trip</a>
+  <a class="btn solid sm mag wa-link" href="#" target="_blank" rel="noopener">Plan my trip</a>
 </header>
-<div id="meta"><span class="num" id="num">01</span><nav id="dots" aria-label="Scenes"></nav><span id="tot">10</span></div>
+<div id="meta"><span class="num" id="num">01</span><nav id="dots" aria-label="Scenes"></nav><span id="tot">09</span></div>
 <div id="hint">Scroll to travel</div>
 
 <main id="track"><div id="stage"><canvas id="dust"></canvas><div id="leak"></div></div></main>
@@ -164,54 +201,80 @@ footer .copy-r{margin-top:20px;font-size:12px;color:rgba(255,255,255,.6);letter-
 <section id="contact">
   <div class="c-bg"></div>
   <div class="c-in">
-    <div class="c-top rv"><img src="logo/logo-dung-vang.svg" alt="Lotus Legend Travel"><p class="tag">Crafting Authentic Journeys in Vietnam</p></div>
+    <div class="team">
+      <div class="tilt rv" data-tilt>
+        <div class="photo">
+          <img src="anh/doi-ngu.jpg" alt="The Lotus Legend Travel team in our Hanoi office" loading="lazy">
+          <span class="corner c1"></span><span class="corner c2"></span>
+          <div class="cap">The Lotus Legend Travel team · Hanoi office</div>
+        </div>
+        <div class="glare"></div>
+      </div>
+      <div class="rv" style="transition-delay:.12s">
+        <div class="kick">Meet your team</div>
+        <h2 class="big">Real people, <em>right here in Vietnam</em></h2>
+        <p class="lead">The people who answer your messages are the same team who plan, book and look after your holiday, every day of the trip, from our offices in Hanoi.</p>
+        <div class="stats">
+          <div class="stat"><b data-count="15">0</b><span>Years crafting journeys</span></div>
+          <div class="stat"><b data-count="2">0</b><span>Offices in Hanoi</span></div>
+          <div class="stat"><b data-count="1">0</b><span>WhatsApp chat to plan it all</span></div>
+        </div>
+      </div>
+    </div>
+
     <div class="c-grid">
       <div class="rv">
         <div class="kick">Start planning</div>
-        <h2>Tell us when you want to go. <em>We will shape the rest.</em></h2>
-        <p class="lead">Share your dates, your group and what you love. A Lotus Legend Travel planner will reply with a private itinerary and a clear price, so you can see Vietnam your way.</p>
+        <h2 class="big">Tell us when you'd like to travel. <em>We'll shape the rest.</em></h2>
+        <p class="lead">Share your dates, who's travelling and what you love. A Lotus Legend Travel specialist will reply on WhatsApp with a private itinerary and a clear quote.</p>
         <div class="c-btns">
-          <a class="btn wa" href="https://wa.me/84976072940?text=Hello%20Lotus%20Legend%20Travel%2C%20I%27d%20like%20to%20plan%20a%20trip%20to%20Vietnam." target="_blank" rel="noopener">Chat on WhatsApp</a>
-          <a class="btn solid" href="mailto:info@lotustravel24h.com?subject=Plan%20my%20Vietnam%20trip">Email our planners</a>
+          <a class="btn wa mag wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Plan on WhatsApp</a>
+          <a class="btn ghost mag" href="mailto:info@lotustravel24h.com?subject=Plan%20my%20Vietnam%20holiday">Email us</a>
         </div>
       </div>
-      <div class="card rv" style="transition-delay:.15s">
-        <div class="row"><small>WhatsApp / Hotline</small><a href="https://wa.me/84976072940" target="_blank" rel="noopener">+84 976 072 940</a></div>
+      <div class="card tilt rv" data-tilt style="transition-delay:.15s">
+        <div class="row"><small>WhatsApp / Hotline</small><a class="wa-link" href="#" target="_blank" rel="noopener">+84 976 072 940</a></div>
         <div class="row"><small>Email</small><a href="mailto:info@lotustravel24h.com">info@lotustravel24h.com</a></div>
         <div class="row"><small>Website</small><a href="https://lotuslegendtravel.com/">lotuslegendtravel.com</a></div>
         <div class="row"><small>Offices in Hanoi</small><span class="v sm">57B Hang Bo Street, Hoan Kiem<br>Floor 6, 131 Tran Phu, Ha Dong</span></div>
+        <div class="glare"></div>
       </div>
     </div>
     <div class="b2b rv">
       <div class="t">For travel trade</div>
       <p><b>Travel agents &amp; MICE planners:</b> we organise private tours, FIT and group travel, and MICE programmes across Vietnam. Message us for a tailored proposal.</p>
-      <a class="btn ghost" href="mailto:info@lotustravel24h.com?subject=Agent%20%2F%20MICE%20enquiry">Request a proposal</a>
+      <a class="btn ghost mag" href="mailto:info@lotustravel24h.com?subject=Agent%20%2F%20MICE%20enquiry">Request a proposal</a>
     </div>
     <footer>
-      <b>Lotus Legend Travel</b> · Công ty cổ phần Lotus Legend Travel
-      <span class="lic">International tour operator licence 01-2217/2023/CDLQGVN-GP LHQT</span>
+      <img src="logo/logo-dung-vang.svg" alt="Lotus Legend Travel">
+      <div class="tag">Crafting Authentic Journeys in Vietnam</div>
+      <b>Lotus Legend Travel</b> · Công ty cổ phần Lotus Legend Travel<br>
+      International tour operator licence 01-2217/2023/CDLQGVN-GP LHQT
       <div class="copy-r">© Lotus Legend Travel · Design preview</div>
     </footer>
   </div>
 </section>
 
 <script>
-/* Nội dung từng cảnh: lời giới thiệu khớp với cảnh quay của video Cục Du lịch ("Vietnam in 5 Minutes") */
+const WA='https://wa.me/84976072940?text='+encodeURIComponent("Hello Lotus Legend Travel, I'd like to plan a holiday in Vietnam.");
+const WAICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>';
+/* Nội dung: tiếng Anh kiểu Anh (holiday, organise, miles), khớp với cảnh quay video Cục Du lịch */
 const SCENES=[
- {v:'hero',eye:'Welcome to Vietnam',h:'Vietnam, <em>crafted</em> around you',tag:'Crafting Authentic Journeys in Vietnam',p:'From limestone peaks to island coasts, one country, many journeys. Scroll to travel, then let us plan yours.',actions:true,hero:true},
- {v:'bac-phong-nha',eye:'The North & Phong Nha',h:'Mountains, caves <em>and karst</em>',p:'Trek through green valleys, drift past waterfalls and step into vast cave systems shaped over millions of years.',tags:['Fansipan','Phong Nha','Ninh Binh']},
- {v:'dao-ha-long',eye:'Ha Long Bay',h:'Where the sea <em>meets the stone</em>',p:'Sail among thousands of limestone islands, swim from quiet beaches and sleep on the water in a private cabin.',tags:['Overnight cruise','Kayaking','Private boat']},
+ {v:'hero',eye:'Welcome to Vietnam',h:'Vietnam, <em>crafted</em> around you',tag:'Crafting Authentic Journeys in Vietnam',p:'Private, tailor-made holidays from the limestone north to the island south. Scroll to travel, then let us plan yours.',actions:true,hero:true},
+ {v:'bac-phong-nha',eye:'The North & Phong Nha',h:'Mountains, caves <em>and karst</em>',p:'Walk green valleys, drift past waterfalls and explore vast cave systems shaped over millions of years.',tags:['Fansipan','Phong Nha','Ninh Binh']},
+ {v:'dao-ha-long',eye:'Ha Long Bay',h:'Where the sea <em>meets the stone</em>',p:'Sail among thousands of limestone islands, swim from quiet beaches and spend the night on the water in a private cabin.',tags:['Overnight cruise','Kayaking','Private boat']},
  {v:'ha-noi',eye:'Hanoi',h:'A thousand years <em>in the old streets</em>',p:'Ride a cyclo through the Old Quarter, taste street food at dawn and meet the craftspeople who keep the city alive.',tags:['Old Quarter','Street food','Hoan Kiem']},
- {v:'hue',eye:'Hue, the royal capital',h:'Courts, ceremony <em>and quiet gardens</em>',p:'Walk the Imperial City, watch royal traditions come to life and glide along the Perfume River.',tags:['UNESCO site','Imperial City','Royal tombs']},
- {v:'mien-trung',eye:'Central Vietnam',h:'Hoi An <em>and My Son</em>',p:'Lantern-lit lanes in Hoi An and ancient Cham towers in the jungle: two UNESCO World Heritage Sites within one easy drive.',tags:['Hoi An','My Son','Da Nang']},
+ {v:'hue',eye:'Hue, the royal capital',h:'Courts, ceremony <em>and quiet gardens</em>',p:'Walk the Imperial City, see royal traditions come to life and glide along the Perfume River.',tags:['UNESCO site','Imperial City','Royal tombs']},
+ {v:'mien-trung',eye:'Central Vietnam',h:'Hoi An <em>and My Son</em>',p:'Lantern-lit lanes in Hoi An and ancient Cham towers in the jungle: two UNESCO World Heritage Sites within an easy drive.',tags:['Hoi An','My Son','Da Nang']},
  {v:'mekong',eye:'Mekong Delta',h:'Golden light <em>over the delta</em>',p:'Float through markets and orchards, cycle between villages and watch the river glow at sunrise.',tags:['Floating markets','Orchards','Homestays']},
- {v:'bien-resort',eye:"Vietnam's coast",h:'More than 3,000 km <em>of shoreline</em>',p:'Turquoise bays, easy beaches and island resorts for the days when you simply want to slow down.',tags:['Phu Quoc','Nha Trang','Da Nang']},
- {v:'dem',eye:'After dark',h:'Cities that <em>never switch off</em>',p:'Festivals, fireworks and rooftop lights: Vietnam has a second life after sunset.',tags:['Festivals','Night markets','Rooftops']},
- {v:'hoa-sen',still:true,eye:'About Lotus Legend Travel',h:'Your local team <em>in Hanoi</em>',p:'We are a Hanoi-based tour operator building private, tailor-made journeys, with more than 15 years of experience. One planner, one clear price, support from arrival to farewell.',pillars:[['Private','No fixed group. Your pace, your guide, your car.'],['Tailor-made','Every day shaped around your dates and interests.'],['Licensed','International tour operator licence 01-2217/2023/CDLQGVN-GP LHQT.']],actions:true}
+ {v:'bien-resort',eye:"Vietnam's coast",h:'Over 2,000 miles <em>of coastline</em>',p:'Turquoise bays, quiet beaches and island resorts, with winter sun in the south from November to April.',tags:['Phu Quoc','Nha Trang','Da Nang']},
+ {v:'hoa-sen',still:true,eye:'About Lotus Legend Travel',h:'Your local team <em>in Hanoi</em>',p:'We are a Hanoi-based tour operator crafting private, tailor-made holidays, with more than 15 years of experience. One specialist, one clear quote, support from arrival to farewell.',pillars:[['Private','No fixed group. Your pace, your guide, your car.'],['Tailor-made','Every day shaped around your dates and interests.'],['Licensed','International tour operator licence 01-2217/2023/CDLQGVN-GP LHQT.']],actions:true}
 ];
-const stage=document.getElementById('stage'),dots=document.getElementById('dots'),N=SCENES.length;
-document.getElementById('tot').textContent=String(N).padStart(2,'0');
+const stage=document.getElementById('stage'),track=document.getElementById('track'),dots=document.getElementById('dots'),N=SCENES.length;
 const portrait=matchMedia('(orientation:portrait)').matches, sfx=portrait?'p':'w';
+const fine=matchMedia('(pointer:fine)').matches, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches, mobile=matchMedia('(max-width:720px)').matches;
+document.getElementById('tot').textContent=String(N).padStart(2,'0');
+if(!fine)document.getElementById('hint').textContent='Swipe up to travel';
 const M=h=>`<span class="m"><span class="i">${h}</span></span>`;
 const els=SCENES.map((s,i)=>{
   const d=document.createElement('section');d.className='scene';
@@ -226,87 +289,105 @@ const els=SCENES.map((s,i)=>{
    ${M('<p>'+s.p+'</p>')}
    ${s.tags?`<div class="tags">${s.tags.map(c=>M(c)).join('')}</div>`:''}
    ${s.pillars?`<div class="pillars">${s.pillars.map((p,k)=>M('<div class="p"><i>0'+(k+1)+'</i><b>'+p[0]+'</b><span class="t">'+p[1]+'</span></div>')).join('')}</div>`:''}
-   ${s.actions?`<div class="actions">${M('<a class="btn solid" href="#contact">Plan my trip</a>')}${M('<a class="btn ghost" href="https://wa.me/84976072940" target="_blank" rel="noopener">WhatsApp us</a>')}</div>`:''}
+   ${s.actions?`<div class="actions">${M('<a class="btn solid mag wa-link" href="#" target="_blank" rel="noopener">'+WAICON+'Plan my trip</a>')}</div>`:''}
   </div>`;
   stage.insertBefore(d,document.getElementById('dust'));
+  const sn=document.createElement('div');sn.className='snap';track.appendChild(sn);   // điểm dừng cho mỗi cảnh
   const dot=document.createElement('i');dot.onclick=()=>scrollToScene(i);dots.appendChild(dot);
-  return {root:d,bg:d.querySelector('.bg'),video:d.querySelector('video')||d.querySelector('.poster'),copy:d.querySelector('.copy'),items:[...d.querySelectorAll('.copy .i')],ln:d.querySelector('.ln'),dot,loaded:false};
+  return {root:d,bg:d.querySelector('.bg'),video:d.querySelector('video'),copy:d.querySelector('.copy'),items:[...d.querySelectorAll('.copy .i')],ln:d.querySelector('.ln'),dot,loaded:false,rs:0};
 });
+document.querySelectorAll('.wa-link').forEach(a=>a.href=WA);   // mọi nút "Plan my trip" mở thẳng WhatsApp
 
-const mobile=matchMedia('(max-width:720px)').matches, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const SPAN=2.0;
-const track=document.getElementById('track');
-function size(){track.style.height=(N*SPAN*innerHeight)+'px'}
+function vh(){return innerHeight}
+function size(){document.querySelectorAll('.snap').forEach(s=>s.style.height=vh()+'px')}
 size();addEventListener('resize',size);
-function scrollToScene(i){scrollTo({top:i*SPAN*innerHeight+1,behavior:'smooth'})}
+function scrollToScene(i){scrollTo({top:i*vh(),behavior:'smooth'})}
 function ensure(e,on){
-  if(e.video.tagName!=='VIDEO')return;
+  if(!e.video)return;
   if(on){if(!e.loaded){e.video.src=e.video.dataset.src;e.loaded=true} if(e.video.paused)e.video.play().catch(()=>{})}
   else if(e.loaded&&!e.video.paused)e.video.pause();
 }
-let mx=0;
-if(!mobile)addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5});
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), ease=t=>t*t*(3-2*t), easeOut=t=>1-Math.pow(1-t,3), easeIn=t=>t*t*t;
 
-/* bụi vàng bay chậm (rất nhẹ) */
+/* chuột: con trỏ vàng, nam châm cho nút, nghiêng 3D cho khối, nền trôi theo chuột */
+let mx=0,my=0,px=innerWidth/2,py=innerHeight/2,rx=px,ry=py;
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+if(fine){
+  addEventListener('mousemove',e=>{px=e.clientX;py=e.clientY;mx=px/innerWidth-.5;my=py/innerHeight-.5;cur.style.transform=`translate(${px}px,${py}px)`});
+  document.addEventListener('mouseover',e=>ring.classList.toggle('hov',!!e.target.closest('a,.tilt,#dots i')));
+  document.querySelectorAll('[data-tilt]').forEach(el=>{
+    el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      el.style.transform=`perspective(900px) rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*8}deg) translateZ(0)`;
+      el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%')});
+    el.addEventListener('mouseleave',()=>el.style.transform='');
+  });
+  document.addEventListener('mousemove',e=>{
+    const b=e.target.closest('.mag');document.querySelectorAll('.mag').forEach(m=>{if(m!==b)m.style.transform=''});
+    if(b){const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`}
+  });
+}
+
+/* bụi vàng bay chậm */
 const cv=document.getElementById('dust'),cx=cv.getContext('2d');let CW=0,CH=0;
-function rs(){const r=devicePixelRatio>1?1.5:1;CW=cv.width=innerWidth*r|0;CH=cv.height=innerHeight*r|0}
-rs();addEventListener('resize',rs);
+function rsz(){const r=devicePixelRatio>1?1.5:1;CW=cv.width=innerWidth*r|0;CH=cv.height=innerHeight*r|0}
+rsz();addEventListener('resize',rsz);
 const P=Array.from({length:mobile?16:30},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,v:.015+Math.random()*.035,s:Math.random()*6.28,a:.25+Math.random()*.45}));
 let lastT=performance.now();
 function dust(now,show){
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;cx.clearRect(0,0,CW,CH);if(!show||reduce)return;
   for(const p of P){p.y-=p.v*dt*4;p.s+=dt*.6;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
-    const x=(p.x+Math.sin(p.s)*.012)*CW,y=p.y*CH,r=p.r*CW/1000*1.6+.6;
-    const g=cx.createRadialGradient(x,y,0,x,y,r*3.2);g.addColorStop(0,`rgba(228,184,92,${p.a})`);g.addColorStop(1,'rgba(228,184,92,0)');
+    let x=(p.x+Math.sin(p.s)*.012)*CW,y=p.y*CH;
+    if(fine){const dx=x-px*CW/innerWidth,dy=y-py*CH/innerHeight,dd=Math.hypot(dx,dy);if(dd<160){x+=dx/dd*(160-dd)*.35;y+=dy/dd*(160-dd)*.35}}  // bụi tránh con trỏ
+    const r=p.r*CW/1000*1.6+.6,g=cx.createRadialGradient(x,y,0,x,y,r*3.2);g.addColorStop(0,`rgba(228,184,92,${p.a})`);g.addColorStop(1,'rgba(228,184,92,0)');
     cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r*3.2,0,7);cx.fill();}
 }
 
-const t0=performance.now(), leak=document.getElementById('leak'), numEl=document.getElementById('num'), metaEl=document.getElementById('meta');
+const leak=document.getElementById('leak'),numEl=document.getElementById('num'),metaEl=document.getElementById('meta'),bar=document.getElementById('bar'),hint=document.getElementById('hint');
 function frame(now){
-  const top=track.getBoundingClientRect().top;
-  const y=clamp(-top,0,track.offsetHeight-innerHeight);
-  const u=y/(SPAN*innerHeight);
-  document.getElementById('bar').style.width=(y/(track.offsetHeight-innerHeight)*100)+'%';
-  const inStage=-top<=track.offsetHeight-innerHeight+1;
+  if(fine){rx+=(px-rx)*.18;ry+=(py-ry)*.18;ring.style.transform=`translate(${rx}px,${ry}px)`}
+  const top=track.getBoundingClientRect().top, range=track.offsetHeight-innerHeight;
+  const y=clamp(-top,0,range), u=y/vh();
+  bar.style.width=(y/range*100)+'%';
+  const inStage=-top<=range+1;
   stage.style.visibility=inStage?'visible':'hidden';
-  const intro=clamp((now-t0-300)/1700,0,1);
   let cur=0;
   els.forEach((e,i)=>{
     const d=u-i;
     let op=0,sc=1;
     if(d>-1&&d<1){
       if(d<0){const t=ease(1+d);op=t;sc=reduce?1:.9+.1*t}
-      else{const t=ease(d);op=1-clamp((t-.5)/.5,0,1);sc=reduce?1:1+.28*t}
+      else{const t=ease(d);op=1-clamp((t-.5)/.5,0,1);sc=reduce?1:1+.25*t}
     }
     if(i===0&&d<0){op=1;sc=1}
     e.bg.style.opacity=op;e.root.style.zIndex=d<0?1:2;
     e.root.style.visibility=op>0.01?'visible':'hidden';
-    e.bg.style.transform=`scale(${sc.toFixed(4)})`;
-    let r=reduce?1:clamp((d+0.2)/0.28,0,1);
-    if(i===0&&d<=0.01)r=Math.min(r,reduce?1:intro);
+    e.bg.style.transform=`translate(${(mx*-18).toFixed(1)}px,${(my*-12).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+    /* chữ: khi cảnh dừng lại thì trượt lên từng mảnh theo thời gian, đứng yên để đọc; cuộn đi thì gạt lên trên */
+    if(Math.abs(d)<.3&&!e.rs)e.rs=now;
+    if(Math.abs(d)>.95)e.rs=0;
+    const r=reduce?1:(e.rs?clamp((now-e.rs-120)/1300,0,1):0);
     const K=e.items.length,S=0.085;
     e.items.forEach((it,k)=>{const lk=clamp((r*(1+K*S)-k*S),0,1);it.style.transform=`translateY(${((1-easeOut(lk))*122).toFixed(1)}%)`});
     e.ln.style.setProperty('--r',easeOut(r).toFixed(3));
-    const x=reduce?0:clamp((d-0.5)/0.28,0,1);
-    e.copy.style.transform=`translate3d(${(mx*-10).toFixed(1)}px,${(-easeIn(x)*innerHeight*1.05).toFixed(0)}px,0)`;
-    e.video.style.transform=`scale(${(1.07-clamp(d+1,0,1)*.07).toFixed(4)}) translateY(${(-d*14).toFixed(1)}px)`;
+    const x=reduce?0:clamp(Math.abs(d)>0?(Math.abs(d)-.08)/.4:0,0,1)*(e.rs?1:0);
+    e.copy.style.transform=`translate3d(${(mx*-12).toFixed(1)}px,${((d>0?-1:1)*easeIn(x)*innerHeight*.9).toFixed(0)}px,0)`;
     ensure(e,Math.abs(d)<1.05);
     if(Math.abs(d)<.5)cur=i;
   });
-  /* ánh sáng vàng thoáng qua mỗi lần chuyển cảnh */
-  const f=u-Math.floor(u);leak.style.opacity=(inStage&&!reduce)?(0.55*Math.sin(Math.PI*clamp((f-0.62)/0.38,0,1))).toFixed(3):0;
+  const f=u-Math.floor(u);leak.style.opacity=(inStage&&!reduce)?(0.5*Math.sin(Math.PI*clamp((f-0.15)/0.7,0,1))).toFixed(3):0;
   els.forEach((e,i)=>e.dot.classList.toggle('on',i===cur));
   numEl.textContent=String(cur+1).padStart(2,'0');
   metaEl.style.opacity=inStage?1:0;
-  document.getElementById('hint').style.opacity=y>40?0:.9;
+  hint.style.opacity=y>40?0:.9;
   dust(now,inStage);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
-/* phần cuối trang: trượt lên khi cuộn tới */
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15});
+/* phần cuối: trượt lên khi tới, số đếm tăng dần */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');io.unobserve(en.target);
+  en.target.querySelectorAll('[data-count]').forEach(b=>{const n=+b.dataset.count,t0=performance.now();
+    (function tick(t){const k=clamp((t-t0)/1400,0,1);b.textContent=Math.round(easeOut(k)*n)+(n>=10?'+':'');if(k<1)requestAnimationFrame(tick)})(t0)})}),{threshold:.2});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 </body>
